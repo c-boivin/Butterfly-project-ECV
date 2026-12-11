@@ -6,6 +6,8 @@ A low-poly glass terrarium builds itself in front of you: the glass, the soil, t
 
 The scene is modelled and assembled in Blender. The flights are made in Blender, then played in three.js.
 
+https://github.com/user-attachments/assets/75d757b9-9e90-4197-a87f-4fcfefb9fb3b
+
 ![The finished terrarium, with the butterflies resting on the leaves](butterfly-project/docs/terrarium.png)
 
 ## Run the project
