@@ -1,130 +1,130 @@
-# Terrarium aux papillons
+# Butterfly terrarium
 
-Projet three.js – ECV M2.
+three.js project – ECV, Master's year 2.
 
-Un terrarium en verre, low poly, se construit sous nos yeux : le verre, la terre, les rochers, les plantes, puis 8 papillons. Un clic sur un papillon fait s'envoler les 8, l'un après l'autre : chacun sort du terrarium, vole, puis revient se poser sur sa feuille.
+A low-poly glass terrarium builds itself in front of you: the glass, the soil, the rocks, the plants, then 8 butterflies. Click a butterfly and all 8 take off, one after the other: each one flies out of the terrarium, then comes back and lands on its leaf.
 
-La scène est modélisée et assemblée dans Blender. Les vols sont faits dans Blender puis joués dans three.js.
+The scene is modelled and assembled in Blender. The flights are made in Blender, then played in three.js.
 
-![Le terrarium terminé, avec les papillons posés sur les feuilles](butterfly-project/docs/terrarium.png)
+![The finished terrarium, with the butterflies resting on the leaves](butterfly-project/docs/terrarium.png)
 
-## Lancer le projet
+## Run the project
 
-Il faut [Node.js](https://nodejs.org/) et [pnpm](https://pnpm.io/).
+You need [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/).
 
 ```bash
 cd butterfly-project
-pnpm install   # installe three.js et Vite
-pnpm dev       # lance le site sur http://localhost:5173
+pnpm install   # installs three.js and Vite
+pnpm dev       # starts the site on http://localhost:5173
 ```
 
-Pour une version en ligne : `pnpm build` crée le dossier `butterfly-project/dist/`, à déposer sur un hébergeur.
+To put it online: `pnpm build` creates the `butterfly-project/dist/` folder, which you can upload to any web host.
 
-## Ce qu'on voit
+## What you see
 
-| Moment | Ce qui se passe |
+| When | What happens |
 |---|---|
-| Chargement | Les objets arrivent un par un : le verre tombe, la terre se verse, les rochers tombent, les plantes poussent, puis les papillons apparaissent sur leurs feuilles. |
-| Au repos | Les papillons ouvrent et ferment lentement leurs ailes, chacun à son rythme. Les plantes ondulent doucement. |
-| Survol d'un papillon | La souris devient une main : on peut cliquer. |
-| Clic sur un papillon | Les 8 papillons s'envolent, le papillon cliqué en premier, puis les autres toutes les 0,2 s. Ils battent des ailes plus vite en vol, puis se reposent. |
-| Premier clic sur la page | Une ambiance de forêt démarre, très discrète, en boucle. |
+| Loading | The objects arrive one by one: the glass falls, the soil is poured in, the rocks fall, the plants grow, then the butterflies appear on their leaves. |
+| At rest | The butterflies slowly open and close their wings, each at its own pace. The plants sway gently. |
+| Hovering a butterfly | The cursor turns into a hand: you can click. |
+| Clicking a butterfly | All 8 butterflies take off: the clicked one first, then the others every 0.2 s. They flap faster while flying, then rest again. |
+| First click on the page | A quiet forest soundscape starts and loops. |
 
-La caméra se tourne à la souris (OrbitControls). Elle ne peut pas passer sous le sol ni rentrer dans le terrarium.
+You can turn the camera with the mouse (OrbitControls). It cannot go below the ground or inside the terrarium.
 
-**Le chargement** : le verre tombe, la terre se verse, les rochers tombent, les plantes poussent.
+**Loading**: the glass falls, the soil is poured in, the rocks fall, the plants grow.
 
-![Les 4 étapes de l'arrivée des objets](butterfly-project/docs/construction.png)
+![The 4 steps of the objects' arrival](butterfly-project/docs/construction.png)
 
-| Après un clic : les papillons s'envolent | De plus près, avec la molette |
+| After a click: the butterflies take off | Closer, with the mouse wheel |
 |---|---|
-| ![Les papillons sortent du terrarium par le haut](butterfly-project/docs/vol.png) | ![Gros plan sur les plantes et les papillons](butterfly-project/docs/gros-plan.png) |
+| ![The butterflies fly out through the top of the terrarium](butterfly-project/docs/vol.png) | ![Close-up of the plants and butterflies](butterfly-project/docs/gros-plan.png) |
 
-## Fichiers
+## Files
 
 ```
-├── butterfly-project/              le site three.js
-│   ├── index.html                  page qui charge src/main.js
-│   ├── src/main.js                 toute la partie three.js
-│   ├── docs/                       captures d'écran du README
+├── butterfly-project/              the three.js site
+│   ├── index.html                  page that loads src/main.js
+│   ├── src/main.js                 all the three.js code
+│   ├── docs/                       screenshots used in this README
 │   ├── public/
-│   │   ├── models/terrarium.glb    la scène Blender, avec les 8 vols
+│   │   ├── models/terrarium.glb    the Blender scene, with the 8 flights
 │   │   ├── textures/
-│   │   │   ├── hdr/brown_photostudio_02_1k.hdr   reflets et éclairage
-│   │   │   └── glass_shadow.png                  fausse ombre du verre
-│   │   └── sounds/soundreality-birds-forest-nature-445379.mp3   ambiance
-│   └── blender/butterfly.png       image des papillons
-└── blender/                        la scène Blender
-    ├── rendu/                      capture de la scène dans Blender
+│   │   │   ├── hdr/brown_photostudio_02_1k.hdr   reflections and lighting
+│   │   │   └── glass_shadow.png                  fake shadow of the glass
+│   │   └── sounds/soundreality-birds-forest-nature-445379.mp3   soundscape
+│   └── blender/butterfly.png       butterfly image
+└── blender/                        the Blender scene
+    ├── rendu/                      screenshot of the scene in Blender
     └── src/
-        ├── SCENE.blend             scène complète, avec les trajets et les 8 vols
-        └── assets/butterfly.png    image des papillons
+        ├── SCENE.blend             full scene, with the paths and the 8 flights
+        └── assets/butterfly.png    butterfly image
 ```
 
-## Étapes de développement
+## Development steps
 
-1. **Le terrarium** : d'abord le verre seul, avec un simple cube à l'intérieur pour tester la transparence du verre.
-2. **Les plantes et les pierres** : modélisées dans Blender, puis ajoutées dans le terrarium.
-3. **Les papillons** : choisis pour reprendre la technique des oiseaux vue en cours. Chaque papillon est un plan avec son image, qui bat des ailes avec le même shader que l'oiseau.
-4. **Les ombres** : de vraies ombres pour les objets, et une fausse ombre pour le verre.
-5. **Les trajets** : les vols des papillons, faits dans Blender, d'abord sur un papillon, puis sur les 8.
-6. **Le fond** : une couleur mauve grisé, qui fait ressortir le vert des plantes.
-7. **La musique** : une ambiance de forêt, discrète, qui démarre au premier clic.
-8. **Les finitions** : l'arrivée des objets un par un, les plantes qui ondulent et la souris qui devient une main sur un papillon.
+1. **The terrarium**: first the glass alone, with a simple cube inside to test the glass transparency.
+2. **The plants and rocks**: modelled in Blender, then added to the terrarium.
+3. **The butterflies**: chosen to reuse the bird technique seen in class. Each butterfly is a plane with its image, and flaps its wings with the same shader as the bird.
+4. **The shadows**: real shadows for the objects, and a fake shadow for the glass.
+5. **The paths**: the butterfly flights, made in Blender, first for one butterfly, then for all 8.
+6. **The background**: a greyish mauve, which makes the green of the plants stand out.
+7. **The music**: a quiet forest soundscape that starts on the first click.
+8. **Finishing touches**: the objects arriving one by one, the swaying plants, and the cursor turning into a hand over a butterfly.
 
-## Méthode
+## Method
 
-### 1. La scène dans Blender
+### 1. The scene in Blender
 
-Le terrarium est modélisé dans Blender avec des formes simples et le moins de triangles possible. Il est exporté en un seul fichier, `terrarium.glb`. Dans three.js, chaque objet est retrouvé par son nom : `Glass`, `Soil`, `Rock_1` à `Rock_5`, `Plant_1` à `Plant_3` et `Butterfly_1` à `Butterfly_8`.
+The terrarium is modelled in Blender with simple shapes and as few triangles as possible. It is exported as a single file, `terrarium.glb`. In three.js, each object is found by its name: `Glass`, `Soil`, `Rock_1` to `Rock_5`, `Plant_1` to `Plant_3` and `Butterfly_1` to `Butterfly_8`.
 
-Chaque papillon est un plan avec 2 cartes UV :
-- `uv` va de 0 à 1 sur le plan et sert au battement des ailes ;
-- `uv1` place l'image du papillon sur le plan.
+Each butterfly is a plane with 2 UV maps:
+- `uv` goes from 0 to 1 across the plane and drives the wing flap;
+- `uv1` places the butterfly image on the plane.
 
-### 2. Les vols dans Blender
+### 2. The flights in Blender
 
-Les vols reprennent la méthode du cours : **NurbsPath + contrainte Follow Path + Bake Action**.
+The flights use the method from class: **NurbsPath + Follow Path constraint + Bake Action**.
 
-Pour chaque papillon :
+For each butterfly:
 
-1. Un trajet `Path_Butterfly_N` (Nurbs Path), avec une forme différente pour chaque papillon. Le papillon décolle vers l'avant et se pose en arrivant par l'arrière, pour ne pas faire de demi-tour sur sa feuille.
-2. Une contrainte Follow Path sur le papillon (Follow Curve, Forward -Y, Up Z, Fixed Position).
-3. 2 images clés sur Offset Factor : 0 à la première image, 1 à la dernière.
-4. Un Bake Action (Visual Keying + Clear Constraints), qui transforme le suivi du trajet en vraies images clés.
-5. La pose sur la feuille, remise à la première et à la dernière image, avec un décollage et un atterrissage adoucis.
-6. L'animation renommée `Butterfly_N_Fly`, pour la retrouver par son nom dans three.js.
+1. A path `Path_Butterfly_N` (Nurbs Path), with a different shape for each butterfly. The butterfly takes off forwards and lands coming from behind, so it does not have to turn around on its leaf.
+2. A Follow Path constraint on the butterfly (Follow Curve, Forward -Y, Up Z, Fixed Position).
+3. 2 keyframes on Offset Factor: 0 on the first frame, 1 on the last one.
+4. A Bake Action (Visual Keying + Clear Constraints), which turns the path-following into real keyframes.
+5. The resting pose on the leaf, set back on the first and last frames, with a smoother take-off and landing.
+6. The animation renamed `Butterfly_N_Fly`, so three.js can find it by name.
 
-![Les 8 trajets des papillons dans Blender](butterfly-project/docs/blender.png)
+![The 8 butterfly paths in Blender](butterfly-project/docs/blender.png)
 
-*Dans Blender : les 8 trajets (lignes noires) au-dessus du terrarium. Après le Bake Action, `Butterfly_8` a une image clé à chaque image (losanges jaunes dans la timeline, en bas). C'est pour ça que sa position et sa rotation sont en jaune.*
+*In Blender: the 8 paths (black lines) above the terrarium. After the Bake Action, `Butterfly_8` has a keyframe on every frame (yellow diamonds in the timeline, at the bottom). That is why its location and rotation are shown in yellow.*
 
-Export : se placer à l'image 1, puis exporter en glTF avec **Animation** coché, et Cameras et Punctual Lights décochés.
+Export: go to frame 1, then export as glTF with **Animation** checked, and Cameras and Punctual Lights unchecked.
 
-### 3. Dans three.js (`butterfly-project/src/main.js`)
+### 3. In three.js (`butterfly-project/src/main.js`)
 
-| Partie | Comment |
+| Part | How |
 |---|---|
-| Verre | `MeshPhongMaterial` de l'exemple three.js « webgl_materials_cubemap_refraction », avec la HDRi comme reflet (`envMap`, `combine: MixOperation`), transparent. |
-| Papillons | Le `ShaderMaterial` de l'oiseau du cours : le vertex shader lève les ailes selon `abs(uv.x * 2 - 1)`, et le fragment shader affiche l'image et efface le fond transparent (`discard`). `customDepthMaterial` donne aux ombres la forme du papillon. |
-| Vols | Système d'animation du manuel three.js : `AnimationMixer`, puis `AnimationClip.findByName(clips, 'Butterfly_N_Fly')`. Chaque vol est joué une fois (`LoopOnce`, `clampWhenFinished`), avec un départ décalé (`startAt`). |
-| Clic et survol | `Raycaster` (manuel three.js, « Picking ») : un rayon part de la caméra, passe par la souris, et on regarde s'il touche un papillon. Les clics sont ignorés tant que tous les papillons ne sont pas posés. |
-| Arrivée des objets | Chaque objet a un délai et un effet (`fall`, `fill`, `grow`), avec des courbes d'animation d'[easings.net](https://easings.net). |
-| Plantes | Elles penchent d'environ 1° autour de leur base, avec `Math.sin`. L'angle reste petit pour que les papillons posés restent sur leurs feuilles. |
-| Lumières | HDRi (`scene.environment`), `HemisphereLight` et `DirectionalLight`. La lumière d'ambiance est faible pour garder du relief. |
-| Ombres | Manuel three.js « Shadows ». Un sol invisible (`ShadowMaterial`) reçoit l'ombre. Le verre a une fausse ombre (une image posée au sol), parce qu'une vraie ombre mettrait tout l'intérieur dans le noir. |
-| Son | `AudioListener` sur la caméra et un `Audio` en boucle. Il démarre au premier clic, car les navigateurs bloquent le son avant toute action de l'utilisateur. |
+| Glass | `MeshPhongMaterial` from the three.js example "webgl_materials_cubemap_refraction", with the HDRi as reflection (`envMap`, `combine: MixOperation`), transparent. |
+| Butterflies | The `ShaderMaterial` of the bird from class: the vertex shader lifts the wings based on `abs(uv.x * 2 - 1)`, and the fragment shader displays the image and removes the transparent background (`discard`). `customDepthMaterial` gives the shadows the shape of the butterfly. |
+| Flights | Animation system from the three.js manual: `AnimationMixer`, then `AnimationClip.findByName(clips, 'Butterfly_N_Fly')`. Each flight plays once (`LoopOnce`, `clampWhenFinished`), with a delayed start (`startAt`). |
+| Click and hover | `Raycaster` (three.js manual, "Picking"): a ray goes from the camera through the mouse, and we check whether it hits a butterfly. Clicks are ignored until all the butterflies have landed. |
+| Objects' arrival | Each object has a delay and an effect (`fall`, `fill`, `grow`), with easing curves from [easings.net](https://easings.net). |
+| Plants | They tilt by about 1° around their base, using `Math.sin`. The angle stays small so the resting butterflies stay on their leaves. |
+| Lights | HDRi (`scene.environment`), `HemisphereLight` and `DirectionalLight`. The ambient light is low to keep some depth. |
+| Shadows | three.js manual, "Shadows". An invisible ground (`ShadowMaterial`) receives the shadow. The glass has a fake shadow (an image on the ground), because a real shadow would make the whole inside dark. |
+| Sound | An `AudioListener` on the camera and a looping `Audio`. It starts on the first click, because browsers block sound until the user interacts with the page. |
 
 ## Sources
 
-| Élément | Source | Licence |
+| Item | Source | Licence |
 |---|---|---|
-| HDRi « Brown Photostudio 02 » | [Poly Haven](https://polyhaven.com/a/brown_photostudio_02) | CC0 (libre) |
-| Son « birds forest nature » | [Pixabay](https://pixabay.com/sound-effects/) | Licence Pixabay (gratuit, sans obligation de citer l'auteur) |
-| Image des papillons (`butterfly.png`) | Générée par IA | – |
-| Shader des papillons | Exemple de l'oiseau du cours (`bird.js`) | – |
-| Verre | Exemple three.js [webgl_materials_cubemap_refraction](https://threejs.org/examples/#webgl_materials_cubemap_refraction) | MIT |
-| Animation, clic, ombres | [Manuel three.js](https://threejs.org/manual/) : Animation System, Picking, Shadows | MIT |
+| HDRi "Brown Photostudio 02" | [Poly Haven](https://polyhaven.com/a/brown_photostudio_02) | CC0 (free) |
+| Sound "birds forest nature" | [Pixabay](https://pixabay.com/sound-effects/) | Pixabay licence (free, no attribution required) |
+| Butterfly image (`butterfly.png`) | AI-generated | – |
+| Butterfly shader | Bird example from class (`bird.js`) | – |
+| Glass | three.js example [webgl_materials_cubemap_refraction](https://threejs.org/examples/#webgl_materials_cubemap_refraction) | MIT |
+| Animation, click, shadows | [three.js manual](https://threejs.org/manual/): Animation System, Picking, Shadows | MIT |
 
 ## Technologies
 
